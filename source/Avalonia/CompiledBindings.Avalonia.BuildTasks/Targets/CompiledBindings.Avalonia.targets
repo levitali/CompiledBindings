@@ -1,0 +1,104 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <PropertyGroup>
+    <CompiledBindingsAvaloniaBuildTasksAssembly Condition="'$(CompiledBindingsAvaloniaBuildTasksAssembly)' == ''">$(MSBuildThisFileDirectory)CompiledBindings.Avalonia.BuildTasks.dll</CompiledBindingsAvaloniaBuildTasksAssembly>
+    <CompiledBindingsCoreTasksAssembly Condition="'$(CompiledBindingsCoreTasksAssembly)' == ''">$(MSBuildThisFileDirectory)CompiledBindings.Core.dll</CompiledBindingsCoreTasksAssembly>
+  </PropertyGroup>
+  <UsingTask TaskName="AvaloniaGenerateCodeTask"
+             AssemblyFile="$(CompiledBindingsAvaloniaBuildTasksAssembly)" />
+  <UsingTask TaskName="ProcessAssemblyTask"
+             AssemblyFile="$(CompiledBindingsCoreTasksAssembly)" />
+
+  <PropertyGroup>
+    <LocalAssemblyGenerated>false</LocalAssemblyGenerated>
+  </PropertyGroup>
+
+  <Target Name="AvaloniaCompiledBindingsGenerateCode"
+          BeforeTargets="GenerateAvaloniaResources;CoreCompile"
+          Condition="'$(DesignTimeBuild)' != 'True' and '@(AvaloniaXaml)' != ''">
+    <MakeDir Directories="$(IntermediateOutputPath)compiledbindings\intermediate"
+             Condition="'$(LocalAssemblyGenerated)' == 'false'" />
+
+    <Csc Condition="'$(LocalAssemblyGenerated)' == 'false'"
+         AdditionalLibPaths="$(AdditionalLibPaths)"
+         AddModules="@(AddModules)"
+         AdditionalFiles="@(AdditionalFiles)"
+         AllowUnsafeBlocks="$(AllowUnsafeBlocks)"
+         AnalyzerConfigFiles="@(EditorConfigFiles)"
+         Analyzers="@(Analyzer)"
+         ApplicationConfiguration="$(AppConfigForCompiler)"
+         CheckForOverflowUnderflow="$(CheckForOverflowUnderflow)"
+         CodePage="$(CodePage)"
+         DebugType="full"
+         DefineConstants="$(DefineConstants)"
+         DelaySign="$(DelaySign)"
+         DisabledWarnings="$(NoWarn)"
+         EmitDebugInformation="$(DebugSymbols)"
+         ErrorEndLocation="$(ErrorEndLocation)"
+         ErrorLog="$(ErrorLog)"
+         FileAlignment="$(FileAlignment)"
+         GenerateFullPaths="$(GenerateFullPaths)"
+         HighEntropyVA="$(HighEntropyVA)"
+         KeyContainer="$(KeyContainerName)"
+         KeyFile="$(KeyOriginatorFile)"
+         LangVersion="$(LangVersion)"
+         MainEntryPoint="$(StartupObject)"
+         ModuleAssemblyName="$(ModuleAssemblyName)"
+         NoConfig="true"
+         NoLogo="$(NoLogo)"
+         NoStandardLib="$(NoCompilerStandardLib)"
+         NoWin32Manifest="$(NoWin32Manifest)"
+         Nullable="$(Nullable)"
+         Optimize="$(Optimize)"
+         OutputAssembly="$(IntermediateOutputPath)compiledbindings\intermediate\$(TargetName)$(TargetExt)"
+         Platform="$(PlatformTarget)"
+         Prefer32Bit="$(Prefer32Bit)"
+         References="@(ReferencePath)"
+         ReportAnalyzer="$(ReportAnalyzer)"
+         ResponseFiles="$(CompilerResponseFile)"
+         Sources="@(Compile)"
+         TargetType="$(OutputType)"
+         TreatWarningsAsErrors="$(TreatWarningsAsErrors)"
+         UseSharedCompilation="$(UseSharedCompilation)"
+         Utf8Output="$(Utf8Output)"
+         WarningLevel="$(WarningLevel)"
+         WarningsAsErrors="$(WarningsAsErrors)"
+         WarningsNotAsErrors="$(WarningsNotAsErrors)" />
+
+    <PropertyGroup>
+      <LocalAssemblyGenerated>true</LocalAssemblyGenerated>
+    </PropertyGroup>
+
+    <AvaloniaGenerateCodeTask XamlFiles="@(AvaloniaXaml)"
+                              ReferenceAssemblies="@(ReferencePath)"
+                              LocalAssembly="$(IntermediateOutputPath)compiledbindings\intermediate\$(TargetName)$(TargetExt)"
+                              IntermediateOutputPath="$(IntermediateOutputPath)"
+                              ProjectPath="$(MSBuildProjectDirectory)"
+                              LangVersion="$(LangVersion)"
+                              MSBuildVersion="$(MSBuildVersion)"
+                              Nullable="$(Nullable)"
+                              AssemblyName="$(AssemblyName)"
+                              RootNamespace="$(RootNamespace)"
+                              Usings="@(Using)">
+      <Output ItemName="_CompiledBindingsGeneratedCode" TaskParameter="GeneratedCodeFiles" />
+      <Output ItemName="_CompiledBindingsAvaloniaXaml" TaskParameter="GeneratedXamlFiles" />
+    </AvaloniaGenerateCodeTask>
+
+    <ItemGroup>
+      <Compile Include="@(_CompiledBindingsGeneratedCode)" />
+      <FileWrites Include="@(_CompiledBindingsGeneratedCode)" />
+      <FileWrites Include="@(_CompiledBindingsAvaloniaXaml)" />
+      <AvaloniaXaml Remove="@(AvaloniaXaml)" />
+      <AvaloniaXaml Include="@(_CompiledBindingsAvaloniaXaml)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="AvaloniaCompiledBindingsProcessAssembly"
+          AfterTargets="CompileAvaloniaXaml"
+          Condition="'$(DesignTimeBuild)' != 'True' and Exists('@(IntermediateAssembly)')">
+    <ProcessAssemblyTask ReferenceAssemblies="@(ReferencePath)"
+                         TargetAssembly="@(IntermediateAssembly)"
+                         DebugType="$(DebugType)" />
+  </Target>
+
+</Project>

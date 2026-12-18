@@ -418,16 +418,14 @@ public abstract class XamlDomParser
 
 							dpName += "Property";
 							var typeInfo = TypeInfo.GetTypeThrow(type.FullName);
-							var dependencyPropertyType = DependencyPropertyType.Reference.FullName;
-
 							IMemberInfo dp = typeInfo.Fields.FirstOrDefault(f =>
 								f.Definition.Name == dpName &&
 								f.Definition.IsStatic &&
-								f.FieldType.Reference.FullName == dependencyPropertyType);
+								DependencyPropertyType.IsAssignableFrom(f.FieldType));
 							dp ??= typeInfo.Properties.FirstOrDefault(p =>
 									p.Definition.Name == dpName &&
 									p.Definition.IsStatic() &&
-									p.PropertyType.Reference.FullName == dependencyPropertyType);
+									DependencyPropertyType.IsAssignableFrom(p.PropertyType));
 							if (dp != null)
 							{
 								bind.DependencyProperty = dp;

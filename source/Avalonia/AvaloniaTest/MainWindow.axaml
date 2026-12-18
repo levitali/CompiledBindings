@@ -1,0 +1,18 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mx="http://compiledbindings.com/x"
+    xmlns:viewModels="using:AvaloniaTest"
+    x:Class="AvaloniaTest.MainWindow"
+    mx:DataType="viewModels:MainViewModel"
+    Width="480"
+    Height="300"
+    Title="{x:Set SampleTitle}">
+  <StackPanel Margin="24" Spacing="12">
+    <TextBlock FontSize="24" Text="{x:Bind Greeting}" />
+    <TextBox PlaceholderText="Edit the name" Text="{x:Bind Name, Mode=TwoWay}" />
+    <TextBlock Text="{x:Bind Message}" />
+    <Button Content="Increment" Click="{x:Bind Increment}" />
+    <TextBlock Text="{x:Bind Count}" />
+  </StackPanel>
+</Window>
