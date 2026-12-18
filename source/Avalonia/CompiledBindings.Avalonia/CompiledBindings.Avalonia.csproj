@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>CompiledBindings</RootNamespace>
+    <OutputPath>..\..\..\bin\avalonia\lib</OutputPath>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>CompiledBindings.Avalonia</PackageId>
+    <Description>Compiled binding markup extensions for Avalonia.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.0" />
+  </ItemGroup>
+
+</Project>

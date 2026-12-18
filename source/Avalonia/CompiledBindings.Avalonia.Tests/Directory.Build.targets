@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <CompiledBindingsAvaloniaBuildTasksAssembly>$(MSBuildThisFileDirectory)..\..\..\bin\avalonia\build\netstandard2.0\CompiledBindings.Avalonia.BuildTasks.dll</CompiledBindingsAvaloniaBuildTasksAssembly>
+      <CompiledBindingsCoreTasksAssembly>$(MSBuildThisFileDirectory)..\..\CompiledBindings.Core\bin\Release\netstandard2.0\CompiledBindings.Core.dll</CompiledBindingsCoreTasksAssembly>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CompiledBindings.Avalonia.BuildTasks\CompiledBindings.Avalonia.BuildTasks.csproj"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <Import Project="..\CompiledBindings.Avalonia.BuildTasks\Targets\CompiledBindings.Avalonia.targets" />
+</Project>

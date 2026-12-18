@@ -1,0 +1,13 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mx="http://compiledbindings.com/x"
+    xmlns:viewModels="using:CompiledBindings.Avalonia.Tests"
+    x:Class="CompiledBindings.Avalonia.Tests.MainView"
+    mx:DataType="viewModels:TestViewModel">
+  <StackPanel>
+    <TextBlock x:Name="OneWayText" Text="{x:Bind Name}" />
+    <TextBox x:Name="TwoWayText" Text="{x:Bind Name, Mode=TwoWay}" />
+    <TextBlock x:Name="SetText" Text="{x:Set Greeting}" />
+  </StackPanel>
+</UserControl>

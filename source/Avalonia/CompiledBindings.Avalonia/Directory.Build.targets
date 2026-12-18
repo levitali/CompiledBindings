@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/CastelloBrancoTecnologia/CompiledBindings</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/CastelloBrancoTecnologia/CompiledBindings.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+</Project>

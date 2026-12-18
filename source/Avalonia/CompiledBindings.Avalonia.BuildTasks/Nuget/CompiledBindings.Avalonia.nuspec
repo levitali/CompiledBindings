@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
+  <metadata>
+    <id>CompiledBindings.Avalonia</id>
+    <version>$version$</version>
+    <title>x:Bind Compiled Bindings for Avalonia</title>
+    <authors>levitali;CastelloBrancoTecnologia</authors>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Platform-independent x:Bind and x:Set code generation for Avalonia.</description>
+    <readme>README.md</readme>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <projectUrl>https://github.com/levitali/CompiledBindings</projectUrl>
+    <repository type="git" url="https://github.com/levitali/CompiledBindings.git" />
+    <dependencies>
+      <group targetFramework="net8.0">
+        <dependency id="Avalonia" version="[12.1.0,13.0.0)" />
+      </group>
+    </dependencies>
+  </metadata>
+
+  <files>
+    <file src="..\Targets\CompiledBindings.Avalonia.targets" target="build" />
+    <file src="..\..\..\..\bin\avalonia\build\netstandard2.0\CompiledBindings.Avalonia.BuildTasks.dll" target="build" />
+    <file src="..\..\..\..\bin\avalonia\build\netstandard2.0\CompiledBindings.Core.dll" target="build" />
+    <file src="..\..\..\..\bin\avalonia\build\netstandard2.0\Mono.Cecil*.dll" target="build" />
+    <file src="..\..\..\..\bin\avalonia\lib\net8.0\CompiledBindings.Avalonia.dll" target="lib\net8.0" />
+    <file src="..\..\..\..\bin\avalonia\lib\net8.0\CompiledBindings.Avalonia.xml" target="lib\net8.0" />
+    <file src="..\..\README.md" target="README.md" />
+  </files>
+</package>
